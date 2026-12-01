@@ -1,0 +1,49 @@
+<div class="dashboard-layout">
+  <!-- MENÚ LATERAL PERSISTENTE -->
+  <aside class="sidebar" [class.collapsed]="!sidebarOpen">
+    <div class="brand">
+      <div class="brand-title">
+        <span class="icon">🔧</span>
+        <h2>DigitalFix</h2>
+      </div>
+      <button class="btn-close-sidebar" (click)="toggleSidebar()" title="Contraer menú">✕</button>
+    </div>
+
+    <nav class="menu">
+      <a routerLink="/dashboard" routerLinkActive="active" class="menu-item" *ngIf="userRole === 'ADMIN' || userRole === 'SUPERVISOR'">📊 Dashboard</a>
+      <a routerLink="/workorders" routerLinkActive="active" class="menu-item">📋 Órdenes de Trabajo</a>
+      <a routerLink="/catalog" routerLinkActive="active" class="menu-item" *ngIf="userRole !== 'CLIENTE'">📦 Catálogo y Repuestos</a>
+    </nav>
+
+    <div class="user-profile">
+      <div class="avatar">👤</div>
+      <div class="info">
+        <p class="email">{{ userName || 'Usuario' }}</p>
+        <span class="badge" [ngClass]="userRole.toLowerCase()">Rol: {{ userRole }}</span>
+      </div>
+
+      <button class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+      
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="content">
+    <header class="topbar">
+      <!-- BOTÓN HAMBURGUESA PERSISTENTE EN TODAS LAS PÁGINAS -->
+      <button class="hamburger-btn" (click)="toggleSidebar()" title="Abrir/Cerrar menú lateral">
+        ☰
+      </button>
+
+      <div class="topbar-info">
+        <h1>DigitalFix</h1>
+        <p>Sistema Integral de Órdenes de Trabajo y Catálogo</p>
+      </div>
+    </header>
+
+    <!-- AQUÍ SE CARGAN DINÁMICAMENTE TODAS LAS VISTAS (Dashboard, Catálogo, Órdenes) -->
+    <div class="router-container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
